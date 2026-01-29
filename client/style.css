@@ -1,0 +1,181 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #1a1a2e;
+  color: #eee;
+  overflow: hidden;
+  height: 100vh;
+}
+
+#app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.toolbar {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 20px;
+  padding: 12px 20px;
+  background: #16213e;
+  border-bottom: 1px solid #0f3460;
+  flex-wrap: wrap;
+}
+
+.tool-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tool-btn {
+  background: #c4d4ea;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 18px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.tool-btn:hover {
+  background: #1a4570;
+  transform: scale(1.05);
+}
+
+.tool-btn.active {
+  background: #e94560;
+  box-shadow: 0 0 12px rgba(233, 69, 96, 0.5);
+}
+
+#colorPicker {
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  background: none;
+}
+
+#strokeWidth {
+  width: 100px;
+  accent-color: #e94560;
+}
+
+#widthDisplay {
+  font-size: 12px;
+  min-width: 35px;
+}
+
+.users-panel {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.user-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: bold;
+  color: #fff;
+  border: 2px solid #fff;
+}
+
+.canvas-container {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+#mainCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #fff;
+  cursor: crosshair;
+}
+
+#cursors {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.remote-cursor {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  transition: all 0.05s linear;
+}
+
+.cursor-pointer {
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-bottom: 16px solid currentColor;
+  transform: rotate(-45deg);
+}
+
+.cursor-label {
+  position: absolute;
+  top: 18px;
+  left: 10px;
+  font-size: 10px;
+  background: currentColor;
+  color: #fff;
+  padding: 2px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.status-bar {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 20px;
+  background: #16213e;
+  border-top: 1px solid #0f3460;
+  font-size: 12px;
+}
+
+#connectionStatus.connected {
+  color: #4ade80;
+  font-size: 20px;
+}
+
+#connectionStatus.disconnected {
+  font-size: 20px;
+  color: #f87171;
+}
+
+#userCount {
+  font-size: 20px;   /* increase size */
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+.active-users {
+  color: green;
+}
+
+.no-users {
+  color: red;
+}
